@@ -4,7 +4,7 @@ void main() {
 
     // TODO uncomment, and adapt if necessary
     cc.cars.add(new Volvo240());
-    cc.cars.add(new Volvo240());
+
 
     Saab95 saab = new Saab95();
     saab.setPosition(0, 200);
