@@ -30,26 +30,88 @@ public class CarController {
      */
     private class TimerListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            /*
+
             for (Car car : cars) {
+                if (car.getX() > 700 && car.getFacingDirection().equals("East")|| car.getX() < 0 && car.getFacingDirection().equals("West")|| car.getY() > 500 && car.getFacingDirection().equals("Forward") || car.getY() < 0 && car.getFacingDirection().equals("Back") ) {
+                    car.stopEngine();
+                    for (int i = 0; i < 2; i++) {
+                        car.turnLeft();
+                    }
+                    car.startEngine();
+                }
                 car.move();
-                int x = (int) Math.round(car.getPosition().getX());
-                int y = (int) Math.round(car.getPosition().getY());
-                frame.drawPanel.moveit(x, y);
+                int x = (int) Math.round(car.getX());
+                int y = (int) Math.round(car.getY());
+                if (car instanceof Saab95) {
+                    frame.drawPanel.moveSaab(x, y);
+                } else {
+                    frame.drawPanel.moveit(x, y);
+                }
                 // repaint() calls the paintComponent method of the panel
                 frame.drawPanel.revalidate();
                 frame.drawPanel.repaint();
             }
-             */
+
         }
     }
 
     void gas(int amount) {
-        /* TODO adapt to your needs
+
         double gas = ((double) amount) / 100;
         for (Car car : cars) {
             car.gas(gas);
         }
-        */
+
     }
+
+    void brake(int amount) {
+
+        double brake = ((double) amount) / 100;
+        for (Car car : cars) {
+            car.brake(brake);
+        }
+
+    }
+
+    void startEngine() {
+        for (Car car : cars) {
+            car.startEngine();
+        }
+    }
+
+    void stopEngine() {
+        for (Car car : cars) {
+            car.stopEngine();
+        }
+    }
+    void turnLeft() {
+        for (Car car : cars) {
+            car.turnLeft();
+        }
+    }
+
+    void turnRight() {
+        for (Car car : cars) {
+            car.turnRight();
+        }
+    }
+
+
+    void turboOn() {
+        for (Car car : cars) {
+            if (car instanceof Saab95) {
+                ((Saab95) car).setTurboOn();
+            }
+        }
+    }
+
+
+    void turboOff() {
+        for (Car car : cars) {
+            if (car instanceof Saab95) {
+                ((Saab95) car).setTurboOff();
+            }
+        }
+    }
+
 }
