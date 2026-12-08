@@ -32,8 +32,10 @@ public class CarController {
         public void actionPerformed(ActionEvent e) {
 
             for (Car car : cars) {
-                if (car.getX() > 700 && car.getFacingDirection().equals("East")|| car.getX() < 0 && car.getFacingDirection().equals("West")|| car.getY() > 500 && car.getFacingDirection().equals("Forward") || car.getY() < 0 && car.getFacingDirection().equals("Back") ) {
-                    car.stopEngine();
+                if ((car.getX() > 700 && car.getFacingDirection() == Direction.EAST)
+                        || (car.getX() < 0 && car.getFacingDirection() == Direction.WEST)
+                        || (car.getY() > 500 && car.getFacingDirection() == Direction.SOUTH)
+                        || (car.getY() < 0 && car.getFacingDirection() == Direction.NORTH)) {
                     for (int i = 0; i < 2; i++) {
                         car.turnLeft();
                     }
@@ -99,8 +101,8 @@ public class CarController {
 
     void turboOn() {
         for (Car car : cars) {
-            if (car instanceof Saab95) {
-                ((Saab95) car).setTurboOn();
+            if (car instanceof Turbo) {
+                ((Turbo) car).setTurboOn();
             }
         }
     }
@@ -108,8 +110,8 @@ public class CarController {
 
     void turboOff() {
         for (Car car : cars) {
-            if (car instanceof Saab95) {
-                ((Saab95) car).setTurboOff();
+            if (car instanceof Turbo) {
+                ((Turbo) car).setTurboOff();
             }
         }
     }
