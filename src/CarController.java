@@ -17,7 +17,7 @@ public class CarController {
     private Timer timer = new Timer(delay, new TimerListener());
 
     // The frame that represents this instance View of the MVC pattern
-    CarView frame;
+    CarDisplay frame;
     // TODO A list of cars, modify if needed
     private World world;
     public CarController(World world) {
@@ -34,21 +34,7 @@ public class CarController {
     private class TimerListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             world.update();
-            for (Car car : world.getCars()) {
-
-
-                int x = (int) Math.round(car.getX());
-                int y = (int) Math.round(car.getY());
-                if (car instanceof Saab95) {
-                    frame.drawPanel.moveSaab(x, y);
-                } else {
-                    frame.drawPanel.moveit(x, y);
-                }
-                // repaint() calls the paintComponent method of the panel
-                frame.drawPanel.revalidate();
-                frame.drawPanel.repaint();
-            }
-
+            frame.update(world.getCars());
         }
     }
 
