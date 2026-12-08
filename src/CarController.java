@@ -1,7 +1,7 @@
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
+
 
 /*
  * This class represents the Controller part in the MVC pattern.
@@ -19,7 +19,10 @@ public class CarController {
     // The frame that represents this instance View of the MVC pattern
     CarView frame;
     // TODO A list of cars, modify if needed
-    ArrayList<Car> cars = new ArrayList<>();
+    private World world;
+    public CarController(World world) {
+        this.world = world;
+    }
 
     public void startTimer() {
         this.timer.start();
@@ -30,18 +33,10 @@ public class CarController {
      */
     private class TimerListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
+            world.update();
+            for (Car car : world.getCars()) {
 
-            for (Car car : cars) {
-                if ((car.getX() > 700 && car.getFacingDirection() == Direction.EAST)
-                        || (car.getX() < 0 && car.getFacingDirection() == Direction.WEST)
-                        || (car.getY() > 500 && car.getFacingDirection() == Direction.SOUTH)
-                        || (car.getY() < 0 && car.getFacingDirection() == Direction.NORTH)) {
-                    for (int i = 0; i < 2; i++) {
-                        car.turnLeft();
-                    }
-                    car.startEngine();
-                }
-                car.move();
+
                 int x = (int) Math.round(car.getX());
                 int y = (int) Math.round(car.getY());
                 if (car instanceof Saab95) {
@@ -60,7 +55,7 @@ public class CarController {
     void gas(int amount) {
 
         double gas = ((double) amount) / 100;
-        for (Car car : cars) {
+        for (Car car : world.getCars()) {
             car.gas(gas);
         }
 
@@ -69,38 +64,38 @@ public class CarController {
     void brake(int amount) {
 
         double brake = ((double) amount) / 100;
-        for (Car car : cars) {
+        for (Car car : world.getCars()) {
             car.brake(brake);
         }
 
     }
 
     void startEngine() {
-        for (Car car : cars) {
+        for (Car car : world.getCars()) {
             car.startEngine();
         }
     }
 
     void stopEngine() {
-        for (Car car : cars) {
+        for (Car car : world.getCars()) {
             car.stopEngine();
         }
     }
     void turnLeft() {
-        for (Car car : cars) {
+        for (Car car : world.getCars()) {
             car.turnLeft();
         }
     }
 
     void turnRight() {
-        for (Car car : cars) {
+        for (Car car : world.getCars()) {
             car.turnRight();
         }
     }
 
 
     void turboOn() {
-        for (Car car : cars) {
+        for (Car car : world.getCars()) {
             if (car instanceof Turbo) {
                 ((Turbo) car).setTurboOn();
             }
@@ -109,7 +104,7 @@ public class CarController {
 
 
     void turboOff() {
-        for (Car car : cars) {
+        for (Car car : world.getCars()) {
             if (car instanceof Turbo) {
                 ((Turbo) car).setTurboOff();
             }
