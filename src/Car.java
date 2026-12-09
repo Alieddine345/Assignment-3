@@ -21,7 +21,7 @@ public abstract class Car implements Movable {
 
     // ---------------- Task 2: position and direction ----------------
     private final Point2D.Double location;
-    private String facingDirection;
+    private Direction facingDirection;
 
     protected Car(int nrDoors, double enginePower, Color color, String modelName) {
         this.nrDoors = nrDoors;
@@ -30,7 +30,7 @@ public abstract class Car implements Movable {
         this.color = color;
         this.modelName = modelName;
         this.location = new Point2D.Double(0, 0);
-        this.facingDirection = "Forward";
+        this.facingDirection = Direction.SOUTH;
     }
 
     // ---------------- Task 1: public interface ----------------
@@ -102,40 +102,25 @@ public abstract class Car implements Movable {
 
     @Override
     public void move() {
-        if (Objects.equals(facingDirection, "Forward"))
+        if (Objects.equals(facingDirection, Direction.SOUTH))
             location.setLocation(location.x, location.getY() + currentSpeed);
-        else if (Objects.equals(facingDirection, "East"))
+        else if (Objects.equals(facingDirection, Direction.EAST))
             location.setLocation(location.getX() + currentSpeed, location.y);
-        else if (Objects.equals(facingDirection, "Back"))
+        else if (Objects.equals(facingDirection, Direction.NORTH))
             location.setLocation(location.x, location.getY() - currentSpeed);
-        else if (Objects.equals(facingDirection, "West"))
+        else if (Objects.equals(facingDirection, Direction.WEST))
             location.setLocation(location.getX() - currentSpeed, location.y);
     }
 
     @Override
     public void turnLeft() {
-        if (Objects.equals(facingDirection, "Forward"))
-            facingDirection = "West";
-        else if (Objects.equals(facingDirection, "East"))
-            facingDirection = "Forward";
-        else if (Objects.equals(facingDirection, "Back"))
-            facingDirection = "East";
-        else if (Objects.equals(facingDirection, "West"))
-            facingDirection = "Back";
+        facingDirection = facingDirection.left();
     }
 
     @Override
     public void turnRight() {
-        if (Objects.equals(facingDirection, "Forward"))
-            facingDirection = "East";
-        else if (Objects.equals(facingDirection, "East"))
-            facingDirection = "Back";
-        else if (Objects.equals(facingDirection, "Back"))
-            facingDirection = "West";
-        else if (Objects.equals(facingDirection, "West"))
-            facingDirection = "Forward";
+        facingDirection = facingDirection.right();
     }
-
     public double getX() {
         return location.getX();
     }
@@ -144,7 +129,7 @@ public abstract class Car implements Movable {
         return location.getY();
     }
 
-    public String getFacingDirection() {
+    public Direction getFacingDirection() {
         return facingDirection;
     }
 
