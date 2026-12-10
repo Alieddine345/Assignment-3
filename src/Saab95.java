@@ -1,26 +1,12 @@
 import java.awt.Color;
 
-public class Saab95 extends Car implements Turbo {
-
-    private boolean turboOn;
+/**
+ * Task 4 (Bridge): Saab95 no longer contains turbo logic itself.
+ * It is simply a Car that is built with a TurboEngine.
+ */
+public class Saab95 extends Car {
 
     public Saab95() {
-        super(2, 125, Color.red, "Saab95");
-        turboOn = false; // bug fix: previously declared a shadowing local variable
-    }
-
-    public void setTurboOn() {
-        turboOn = true;
-    }
-
-    public void setTurboOff() {
-        turboOn = false;
-    }
-
-    @Override
-    protected double speedFactor() {
-        double turbo = 1;
-        if (turboOn) turbo = 1.3;
-        return getEnginePower() * 0.01 * turbo;
+        super(2, new TurboEngine(125), Color.red, "Saab95");
     }
 }

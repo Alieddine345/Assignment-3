@@ -14,7 +14,9 @@ public abstract class Car implements Movable {
 
     // ---------------- Task 1: shared state ----------------
     private final int nrDoors;
-    private final double enginePower;
+    // Assignment 3, Task 4 (Bridge): the engine replaces the old enginePower
+    // field and the abstract speedFactor() that each subclass had to implement.
+    private final Engine engine;
     private double currentSpeed;
     private Color color;
     private final String modelName;
@@ -23,9 +25,9 @@ public abstract class Car implements Movable {
     private final Point2D.Double location;
     private Direction facingDirection;
 
-    protected Car(int nrDoors, double enginePower, Color color, String modelName) {
+    protected Car(int nrDoors, Engine engine, Color color, String modelName) {
         this.nrDoors = nrDoors;
-        this.enginePower = enginePower;
+        this.engine = engine;
         this.currentSpeed = 0;
         this.color = color;
         this.modelName = modelName;
@@ -39,7 +41,11 @@ public abstract class Car implements Movable {
     }
 
     public double getEnginePower() {
-        return enginePower;
+        return engine.getPower();
+    }
+
+    public Engine getEngine() {
+        return engine;
     }
 
     public double getCurrentSpeed() {
@@ -66,8 +72,10 @@ public abstract class Car implements Movable {
         currentSpeed = 0;
     }
 
-    /** Each model decides how strongly it accelerates. Internal detail -> protected. */
-    protected abstract double speedFactor();
+    /** How strongly the car accelerates is now decided by its engine (Bridge). */
+    protected double speedFactor() {
+        return engine.speedFactor();
+    }
 
     // Moved here from Saab95/Volvo240 (Task 1: removes the duplicated gas/brake).
     public void gas(double amount) {
@@ -89,7 +97,7 @@ public abstract class Car implements Movable {
     /** Task 4: speed never exceeds enginePower, and gas() can never decrease speed. */
     protected void incrementSpeed(double amount) {
         checkAmount(amount);
-        currentSpeed = Math.min(currentSpeed + speedFactor() * amount, enginePower);
+        currentSpeed = Math.min(currentSpeed + speedFactor() * amount, getEnginePower());
     }
 
     /** Task 4: speed never goes below 0, and brake() can never increase speed. */
