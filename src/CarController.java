@@ -1,100 +1,74 @@
 import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
 
 /*
- * This class represents the Controller part in the MVC pattern.
- * Its responsibilities are to listen to the View and responds in a appropriate manner by
- * modifying the model state and the updating the view.
+ * The Controller in MVC. After Task 4 it is "thin": it only translates
+ * user input from the view into calls on the model (World). It has no
+ * simulation logic and no longer updates the view itself, because
+ * World notifies its observers (Observer pattern).
+ *
+ * It depends only on the CarFactory interface (Factory Method), so it
+ * never needs to know which concrete car classes exist.
  */
-
 public class CarController {
     // The delay (ms) corresponds to 20 updates/second (hz)
-    private final int delay = 50;
-    // The timer is started with a listener (see below) that executes the statements
-    // each step between delays.
-    private Timer timer = new Timer(delay, new TimerListener());
+    private static final int DELAY = 50;
 
-    // The frame that represents this instance View of the MVC pattern
-    CarDisplay frame;
-    // TODO A list of cars, modify if needed
-    private World world;
-    public CarController(World world) {
+    private final World world;
+    private final CarFactory carFactory;
+    private final Timer timer;
+
+    public CarController(World world, CarFactory carFactory) {
         this.world = world;
+        this.carFactory = carFactory;
+        // Each tick just tells the model to advance one step.
+        this.timer = new Timer(DELAY, e -> world.update());
     }
 
     public void startTimer() {
-        this.timer.start();
+        timer.start();
     }
 
-    /* Each step, the TimerListener moves all cars in the list and tells the
-     * view to update its images. TODO Change this method to your needs.
-     */
-    private class TimerListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            world.update();
-            frame.update(world.getCars());
-        }
-    }
-
+    // The view gives 0-100 (spinner); the model expects 0-1.
+    // That conversion is input handling, so it stays in the controller.
     void gas(int amount) {
-
-        double gas = ((double) amount) / 100;
-        for (Car car : world.getCars()) {
-            car.gas(gas);
-        }
-
+        world.gas(amount / 100.0);
     }
 
     void brake(int amount) {
-
-        double brake = ((double) amount) / 100;
-        for (Car car : world.getCars()) {
-            car.brake(brake);
-        }
-
+        world.brake(amount / 100.0);
     }
 
     void startEngine() {
-        for (Car car : world.getCars()) {
-            car.startEngine();
-        }
+        world.startEngines();
     }
 
     void stopEngine() {
-        for (Car car : world.getCars()) {
-            car.stopEngine();
-        }
+        world.stopEngines();
     }
+
     void turnLeft() {
-        for (Car car : world.getCars()) {
-            car.turnLeft();
-        }
+        world.turnLeft();
     }
 
     void turnRight() {
-        for (Car car : world.getCars()) {
-            car.turnRight();
-        }
+        world.turnRight();
     }
-
 
     void turboOn() {
-        for (Car car : world.getCars()) {
-            if (car instanceof Turbo) {
-                ((Turbo) car).setTurboOn();
-            }
-        }
+        world.turboOn();
     }
-
 
     void turboOff() {
-        for (Car car : world.getCars()) {
-            if (car instanceof Turbo) {
-                ((Turbo) car).setTurboOff();
-            }
-        }
+        world.turboOff();
     }
 
+    // ---------------- Task 5 ----------------
+
+    void addCar() {
+        world.addCar(carFactory.createCar());
+    }
+
+    void removeCar() {
+        world.removeCar();
+    }
 }

@@ -1,17 +1,22 @@
+// The application only creates the objects, connects Model, View and
+// Controller, and starts the program. It does not touch their internals.
 void main() {
-    // Instance of this class
+    // Model
     World world = new World(700, 500);
-    CarController cc = new CarController(world);
 
-    // TODO uncomment, and adapt if necessary
-    world.addCar(new Volvo240());
+    // "Add car" creates a random Volvo240 or Saab95 (Factory Method).
+    CarFactory addCarFactory = new RandomCarFactory(new Volvo240Factory(), new Saab95Factory());
 
+    // Controller
+    CarController cc = new CarController(world, addCarFactory);
 
-    Saab95 saab = new Saab95();
-    saab.setPosition(0, 200);
-    world.addCar(saab);
+    // Starting cars
+    world.addCar(new Volvo240Factory().createCar());
+    world.addCar(new Saab95Factory().createCar());
 
-    // Start a new view and send a reference to the controller
-    cc.frame = new CarView("CarSim 1.0", cc);
+    // View, registered as an observer of the model (Observer pattern)
+    CarView view = new CarView("CarSim 1.0", cc);
+    world.addObserver(view);
+
     cc.startTimer();
 }
