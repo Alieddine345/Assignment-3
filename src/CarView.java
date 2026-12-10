@@ -37,6 +37,10 @@ public class CarView extends JFrame implements CarDisplay {
     JButton turboOnButton = new JButton("Saab Turbo on");
     JButton turboOffButton = new JButton("Saab Turbo off");
 
+    // Task 5
+    JButton addCarButton = new JButton("Add car");
+    JButton removeCarButton = new JButton("Remove car");
+
     JButton startButton = new JButton("Start all cars");
     JButton stopButton = new JButton("Stop all cars");
 
@@ -79,6 +83,8 @@ public class CarView extends JFrame implements CarDisplay {
         controlPanel.add(turboOffButton, 3);
         controlPanel.add(leftButton, 4);
         controlPanel.add(rightButton, 5);
+        controlPanel.add(addCarButton, 6);
+        controlPanel.add(removeCarButton, 7);
         controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));
         this.add(controlPanel);
         controlPanel.setBackground(Color.CYAN);
@@ -126,6 +132,15 @@ public class CarView extends JFrame implements CarDisplay {
 
         turboOffButton.addActionListener(e -> {
             carC.turboOff();
+        });
+
+        // Task 5
+        addCarButton.addActionListener(e -> {
+            carC.addCar();
+        });
+
+        removeCarButton.addActionListener(e -> {
+            carC.removeCar();
         });
         // Make the panel layout more compact
         this.pack();
